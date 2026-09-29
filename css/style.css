@@ -1,0 +1,354 @@
+/* =========================================================
+   Ms. Ahoy — Studio Profile
+   One stylesheet for all three pages.
+   ========================================================= */
+
+/* ---------- 1. Colour scheme (CSS variables) ----------
+   Monochrome palette. Change a colour here once and
+   every rule that uses it updates automatically. */
+:root {
+  --bg: #e9e9e9;          /* page background */
+  --grid: rgba(0, 0, 0, 0.06); /* the "blueprint" grid lines */
+  --card: #ffffff;        /* card background */
+  --text: #1b1b1b;        /* main text */
+  --muted: #5c5c5c;       /* softer text */
+  --line: #cfcfcf;        /* borders */
+  --accent: #111111;      /* nav bar, buttons */
+  --on-accent: #f4f4f4;   /* text that sits on the accent colour */
+  --radius: 14px;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+
+/* Dark mode: when the checkbox is ticked, swap the variables.
+   Every rule below uses var(...), so the whole site follows. */
+body:has(#dark-mode-toggle:checked) {
+  --bg: #111111;
+  --grid: rgba(255, 255, 255, 0.05);
+  --card: #1d1d1d;
+  --text: #ececec;
+  --muted: #a3a3a3;
+  --line: #333333;
+  --accent: #ececec;
+  --on-accent: #111111;
+}
+
+/* ---------- 2. Site-wide look ---------- */
+body {
+  margin: 0;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  /* Techy background: two sets of thin lines = graph paper */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1 {
+  font-size: 2.4em;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.3em;
+  margin-top: 0;
+}
+
+/* Little "code comment" label above each card heading */
+h2::before {
+  content: "// ";
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* ---------- 3. Header + navigation ---------- */
+header {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 50px 20px 10px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;           /* wraps nicely on small screens */
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px;
+  background-color: var(--accent);
+  border-radius: var(--radius);
+}
+
+nav a {
+  font-family: var(--mono);
+  text-decoration: none;
+  color: var(--on-accent);
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+nav a:hover {
+  background-color: rgba(128, 128, 128, 0.35);
+}
+
+/* Highlights the page you're currently on.
+   Uses aria-current="page" from the HTML — screen readers use it too! */
+nav a[aria-current="page"] {
+  background-color: var(--on-accent);
+  color: var(--accent);
+}
+
+/* ---------- 4. Page layout + cards ---------- */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 20px 20px;
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fade-up 0.5s ease backwards;   /* cards slide in on page load */
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+/* Stagger the cards so they arrive one after another */
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.2s; }
+.card:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 5. Home page ---------- */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+img {
+  max-width: 170px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  background-color: #ffffff;
+}
+
+.tagline {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  color: var(--muted);
+  min-height: 1.6em;   /* stops the page jumping while it types */
+}
+
+/* Blinking cursor for the typewriter effect (added by JavaScript) */
+.typing::after {
+  content: "▌";
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+#fun-fact {
+  font-family: var(--mono);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  background-color: var(--bg);
+  border-radius: 6px;
+}
+
+/* ---------- 6. Buttons ---------- */
+button {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  font-weight: bold;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:active {
+  transform: scale(0.96);   /* feels like it actually gets pressed */
+}
+
+/* ---------- 7. About page ---------- */
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-pill {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.skill-pill:hover {
+  border-color: var(--accent);
+}
+
+/* The + turns into a − when the pill is open */
+.skill-pill::before {
+  content: "+ ";
+  font-family: var(--mono);
+}
+
+.skill-pill.open::before {
+  content: "− ";
+}
+
+.skill-detail {
+  display: block;
+  font-weight: normal;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.hint {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.questions {
+  line-height: 2;
+}
+
+.questions strong {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+/* ---------- 8. Work page ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.project-grid .card {
+  margin-bottom: 0;
+}
+
+.project-grid h3 {
+  margin-top: 0;
+}
+
+.status {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.75em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  color: var(--muted);
+}
+
+/* ---------- 9. Footer ---------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+/* ---------- 10. Dark mode switch ----------
+   The real checkbox is hidden off-screen (but still works with a keyboard),
+   and the label is styled to look like a toggle switch. */
+#dark-mode-toggle {
+  position: absolute;
+  opacity: 0;
+}
+
+label[for="dark-mode-toggle"] {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* The track */
+label[for="dark-mode-toggle"]::after {
+  content: "";
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background-color: var(--line);
+  /* The knob is a radial gradient that slides from left to right */
+  background-image: radial-gradient(circle at 9px 50%, var(--accent) 6px, transparent 7px);
+  transition: background-position 0.2s;
+}
+
+#dark-mode-toggle:checked + label::after {
+  background-position: 16px 0;
+}
+
+#dark-mode-toggle:focus-visible + label {
+  outline: 2px solid var(--accent);
+}
+
+/* ---------- 11. Small screens ---------- */
+@media (max-width: 600px) {
+  .profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header {
+    padding-top: 60px;
+  }
+}
+
+/* ---------- 12. Respect people who turn off animations ----------
+   Some people get motion sick from animations, so their computer
+   asks websites to tone it down. Pro sites listen. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ms. Ahoy — Studio Profile</title>
+  <meta name="description" content="Home page for Ms. Ahoy, CEO of the ICT 9 game studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <input type="checkbox" id="dark-mode-toggle">
+  <label for="dark-mode-toggle">🌙 Dark mode</label>
+
+  <header>
+    <h1>Ms. Ahoy</h1>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="work.html">My Work</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card profile">
+      <img src="images/avatar.png" alt="Cartoon avatar of Ms. Ahoy with long dark hair and black glasses, waving with a speech bubble that says hey.">
+      <div>
+        <h2>Studio CEO</h2>
+        <p id="tagline" class="tagline">Big ideas, bigger to-do list, powered by coffee</p>
+        <p>As CEO, I keep the whole studio running so our team can focus on building games, apps, and websites that people actually want to use.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Classified Files</h2>
+      <p>Click the button to unlock a random fact about me. Keep clicking, there's more than one.</p>
+      <button id="fact-btn">Show a fun fact about me</button>
+      <p id="fun-fact" style="display: none;"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ms. Ahoy · Built with HTML, CSS &amp; JS</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
