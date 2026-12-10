@@ -28,7 +28,7 @@ let isConditionTrue_0 = false;
 isConditionTrue_0 = false;
 isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
 if (isConditionTrue_0) {
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Start", false);
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Level 1", false);
 }
 }
 

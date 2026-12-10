@@ -81,7 +81,7 @@ runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(0.3)
 gdjs.Level_321Code.mapOfGDgdjs_9546Level_9595321Code_9546GDNextLevelObjects2Objects = Hashtable.newFrom({"NextLevel": gdjs.Level_321Code.GDNextLevelObjects2});
 gdjs.Level_321Code.asyncCallback11225476 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Level_321Code.localVariables);
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Level 1", false);
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Start", false);
 }
 gdjs.Level_321Code.localVariables.length = 0;
 }
