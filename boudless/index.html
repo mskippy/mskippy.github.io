@@ -1,1 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Boundless - Game Project</title>
+  <meta name="description" content="Boundless: a platformer where you collect gems and coins on your way to the treasure.">
+  <meta property="og:title" content="Boundless">
+  <meta property="og:description" content="The sky is endless. So is your journey.">
+  <meta property="og:image" content="https://mskippy.github.io/projects/boundless/images/glint-character.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans+Condensed:wght@300;700&display=swap">
+  <style>
+    :root {
+      --ink: #353541;
+      --sky: #C5E4FF;
+      --sky-light: #E3F2FF;
+      --highlight: #DFF0F6;
+      --pink: #FC8BAD;
+      --orange: #F8B82D;
+      --purple: #C5B4FD;
+      --green: #61D3AB;
+      --tan: #DFC1A9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Open Sans Condensed", "Arial Narrow", Arial, sans-serif;
+      font-weight: 300;
+      font-size: 1.15rem;
+      color: var(--ink);
+      background: var(--highlight);
+      line-height: 1.5;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: 1.9rem;
+      margin: 0 0 0.5rem;
+    }
+    a { color: var(--ink); font-weight: 700; }
 
+    /* Hero: sky, clouds, logo, character */
+    .hero {
+      position: relative;
+      background: linear-gradient(var(--sky), var(--sky-light));
+      text-align: center;
+      padding: 40px 20px 0;
+      overflow: hidden;
+    }
+    .hero-logo { width: min(560px, 90%); height: auto; }
+    .tagline { font-size: 1.6rem; margin: 0.25rem 0 1.5rem; }
+    .hero-character {
+      width: 150px;
+      height: auto;
+      animation: float 3s ease-in-out infinite;
+    }
+    .clouds {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: -8px;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-character { animation: none; }
+    }
+
+    /* Content */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 0 rgba(53, 53, 65, 0.12);
+    }
+    .worlds {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .world {
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--ink);
+      font-weight: 700;
+      text-align: center;
+    }
+    .world small { display: block; font-weight: 300; font-size: 0.95rem; }
+    .world-forest { background: var(--green); }
+    .world-desert { background: var(--orange); }
+    .world-void { background: var(--purple); }
+    .world-mushroom { background: var(--pink); }
+
+    .game-embed {
+      width: 100%;
+      height: 600px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      margin: 12px 0;
+      background: var(--sky-light);
+    }
+    .button {
+      display: inline-block;
+      background: var(--ink);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .credits { margin: 0; padding-left: 1.2rem; }
+    .small { font-size: 0.95rem; color: #555; }
+    footer {
+      text-align: center;
+      font-size: 0.95rem;
+      padding: 0 20px 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img class="hero-logo" src="images/boundless-logo.png" alt="BOUNDLESS">
+    <p class="tagline">The sky is endless. So is your journey.</p>
+    <img class="hero-character" src="images/glint-character.svg" alt="Boundless character floating in a space helmet">
+    <svg class="clouds" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#ffffff" d="M0,60 C80,20 160,20 240,60 C300,20 380,15 440,55 C520,10 620,15 680,60 C740,20 840,15 900,55 C980,10 1080,15 1140,60 C1200,25 1300,20 1360,55 C1400,40 1420,45 1440,50 L1440,120 L0,120 Z"></path>
+    </svg>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>About the game</h2>
+      <p>A platformer where you move through levels collecting gems and coins to find the treasure. Jump, and stomp on enemies to clear your path.</p>
+    </section>
+
+    <section class="card">
+      <h2>Four worlds</h2>
+      <p>Each world has its own colour, so you can tell where you are at a glance.</p>
+      <div class="worlds">
+        <div class="world world-forest">Forest <small>green</small></div>
+        <div class="world world-desert">Desert <small>orange</small></div>
+        <div class="world world-void">Void <small>purple</small></div>
+        <div class="world world-mushroom">Mushroom <small>pink</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Gameplay</h2>
+      <!-- Add 3 to 5 gameplay screenshots here, for example:
+      <img src="screenshot1.png" alt="Player collecting gems on a grassy platform"> -->
+      <p class="small">Screenshots coming soon.</p>
+    </section>
+
+    <section class="card">
+      <h2>Trailer</h2>
+      <!-- Add your 30 to 60 second trailer here. For a YouTube trailer, use the embed link:
+      <iframe width="100%" height="400" src="https://www.youtube.com/embed/VIDEO_ID" title="Boundless Trailer"></iframe> -->
+      <p class="small">Trailer coming soon.</p>
+    </section>
+
+    <section class="card">
+      <h2>Play now</h2>
+      <iframe class="game-embed" src="./game/" title="Boundless game"></iframe>
+      <p><a class="button" href="./game.zip" download>Download the game (ZIP)</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Team credits</h2>
+      <ul class="credits">
+        <li>Designer: [name]</li>
+        <li>Programmer: [name]</li>
+        <li>Art: Kenney Platformer Pack Remastered</li>
+      </ul>
+      <p class="small">Logo lettering uses the Bobby Jones font, used as an image under its licence. Text is set in Open Sans Condensed.</p>
+    </section>
+
+    <p><a href="../../">← Back to portfolio</a></p>
+  </main>
+
+  <footer>
+    <p>Boundless · Built with HTML, CSS &amp; JS</p>
+  </footer>
+
+</body>
+</html>
