@@ -103,7 +103,9 @@
 
     .game-embed {
       width: 100%;
-      height: 600px;
+      height: auto;
+      aspect-ratio: 1820/1024;
+      min-height: 300px;
       border: 3px solid var(--ink);
       border-radius: 14px;
       margin: 12px 0;
@@ -171,8 +173,9 @@
 
     <section class="card">
       <h2>Play now</h2>
-      <iframe class="game-embed" src="./game/" title="Boundless game"></iframe>
-      <p><a class="button" href="./game.zip" download>Download the game (ZIP)</a></p>
+      <iframe class="game-embed" src="./game/" title="Boundless game" allowfullscreen></iframe>
+      <a class="button" href="/projects/boundless/game/index.html" target="_blank">Play in new tab</a>
+      
     </section>
 
     <section class="card">
